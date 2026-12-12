@@ -92,7 +92,7 @@ class Other(commands.Cog):
 
     @quests.command(description="View today's daily quest and your progress on it")
     async def daily(self, ctx: discord.ApplicationContext):
-        await ctx.defer(ephemeral=True)
+        await ctx.defer()
 
         thorny_guild = await nexus.ThornyGuild.build(await self.bot.api.get(ctx.guild.id), ctx.guild)
         if not thorny_guild.has_feature('everthorn'): raise thorny_errors.AccessDenied('everthorn')
@@ -104,13 +104,12 @@ class Other(commands.Cog):
         daily_progress = await nexus.QuestProgress.accept_daily(api, thorny_user.thorny_id)
 
         if daily_progress is None:
-            await ctx.respond("There's no daily quest today. Check back tomorrow!", ephemeral=True)
+            await ctx.respond("There's no daily quest today. Check back tomorrow!")
             return
 
         quest_info = await nexus.Quest.build(api, daily_progress.quest_id)
 
-        await ctx.respond(embed=uikit.daily_quest(quest_info, daily_progress, thorny_guild.currency_emoji),
-                          ephemeral=True)
+        await ctx.respond(embed=uikit.daily_quest(quest_info, daily_progress, thorny_guild.currency_emoji))
 
     @commands.slash_command(description="Get a link to the world map")
     async def map(self, ctx: discord.ApplicationContext):
