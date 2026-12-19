@@ -8,6 +8,7 @@ from nexuscore.models import ProjectIn, ProjectUpdate, StatusEnum, StatusIn
 
 from src import thorny_errors
 
+from nexuscore.api.wiki_pages import get_wiki_page_v1_guilds_me_wiki_slug_get
 from nexuscore.api.projects import (
     list_projects_v1_guilds_me_projects_get,
     get_project_v1_guilds_me_projects_project_id_get,
@@ -19,7 +20,7 @@ from nexuscore.api.projects import (
 
 @dataclass
 class Project:
-    project_id: str
+    project_id: int
     name: str
     description: str
     coordinates: tuple[int, int, int]
@@ -32,6 +33,8 @@ class Project:
     members: list[int]
     status: str
     status_since: datetime
+    wiki_slug: str
+    cover_image: Optional[str]
 
     @classmethod
     async def create_new_project(cls, api: AuthenticatedClient, name: str, description: str, coordinates: list[int], owner_id: int, dimension: str):
@@ -45,7 +48,7 @@ class Project:
 
         if project.status_code != 201:
             raise thorny_errors.UnexpectedError2('There was an issue creating your project. '
-                                                 'Most likely, the project ID is already taken.')
+                                                 'Please try again later.')
 
         project_json: dict = project.parsed.to_dict()
         members = []
@@ -56,8 +59,16 @@ class Project:
         return cls(**project_json, members=[x.user_id for x in members])
 
     @classmethod
-    async def build(cls, api: AuthenticatedClient, project_id: str):
-        project = await get_project_v1_guilds_me_projects_project_id_get.asyncio_detailed(project_id, client=api)
+    async def build(cls, api: AuthenticatedClient, project_id: int | str):
+        """
+        Builds the project from its ID. Also takes the ID as a string, such as from an embed
+        footer or a command option. A string that isn't a number is an ID from before projects
+        had number IDs, which is now the slug of the project's wiki page.
+        """
+        if isinstance(project_id, str) and not project_id.strip().isdigit():
+            project_id = await cls._id_from_wiki_slug(api, project_id.strip())
+
+        project = await get_project_v1_guilds_me_projects_project_id_get.asyncio_detailed(int(project_id), client=api)
 
         if project.status_code != 200:
             raise thorny_errors.UnexpectedError2('There was an issue fetching your project. '
@@ -71,12 +82,22 @@ class Project:
 
         return cls(**project_json, members=[x.user_id for x in members])
 
+    @staticmethod
+    async def _id_from_wiki_slug(api: AuthenticatedClient, slug: str) -> int:
+        page = await get_wiki_page_v1_guilds_me_wiki_slug_get.asyncio_detailed(slug, client=api)
+
+        if page.status_code != 200 or not page.parsed.project:
+            raise thorny_errors.UnexpectedError2('There was an issue fetching your project. '
+                                                 'Most likely, the project ID does not exist')
+
+        return page.parsed.project.project_id
+
     @classmethod
     async def get_all_projects_for_options(cls, api: AuthenticatedClient):
         projects = await list_projects_v1_guilds_me_projects_get.asyncio_detailed(client=api)
 
         if projects.status_code == 200:
-            options = [{'id': x.project_id, 'name': x.name} for x in projects.parsed]
+            options = [{'id': str(x.project_id), 'name': x.name} for x in projects.parsed]
 
             return options
 

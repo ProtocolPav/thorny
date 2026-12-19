@@ -12,7 +12,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: int,
 ) -> dict[str, Any]:
 
     _kwargs: dict[str, Any] = {
@@ -56,7 +56,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | ProjectOut]:
@@ -65,7 +65,7 @@ def sync_detailed(
      Returns the project specified
 
     Args:
-        project_id (str):
+        project_id (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -87,7 +87,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | ProjectOut | None:
@@ -96,7 +96,7 @@ def sync(
      Returns the project specified
 
     Args:
-        project_id (str):
+        project_id (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,7 +113,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
 ) -> Response[HTTPValidationError | ProjectOut]:
@@ -122,7 +122,7 @@ async def asyncio_detailed(
      Returns the project specified
 
     Args:
-        project_id (str):
+        project_id (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -142,7 +142,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
 ) -> HTTPValidationError | ProjectOut | None:
@@ -151,7 +151,7 @@ async def asyncio(
      Returns the project specified
 
     Args:
-        project_id (str):
+        project_id (int):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

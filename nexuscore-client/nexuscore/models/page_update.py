@@ -20,7 +20,6 @@ class PageUpdate:
     """
     Attributes:
         title (None | str | Unset):
-        project_id (None | str | Unset):
         summary (None | str | Unset):
         category (None | str | Unset):
         tags (list[str] | None | Unset):
@@ -31,7 +30,6 @@ class PageUpdate:
     """
 
     title: None | str | Unset = UNSET
-    project_id: None | str | Unset = UNSET
     summary: None | str | Unset = UNSET
     category: None | str | Unset = UNSET
     tags: list[str] | None | Unset = UNSET
@@ -49,12 +47,6 @@ class PageUpdate:
             title = UNSET
         else:
             title = self.title
-
-        project_id: None | str | Unset
-        if isinstance(self.project_id, Unset):
-            project_id = UNSET
-        else:
-            project_id = self.project_id
 
         summary: None | str | Unset
         if isinstance(self.summary, Unset):
@@ -108,8 +100,6 @@ class PageUpdate:
         field_dict.update({})
         if title is not UNSET:
             field_dict["title"] = title
-        if project_id is not UNSET:
-            field_dict["project_id"] = project_id
         if summary is not UNSET:
             field_dict["summary"] = summary
         if category is not UNSET:
@@ -141,15 +131,6 @@ class PageUpdate:
             return cast(None | str | Unset, data)
 
         title = _parse_title(d.pop("title", UNSET))
-
-        def _parse_project_id(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        project_id = _parse_project_id(d.pop("project_id", UNSET))
 
         def _parse_summary(data: object) -> None | str | Unset:
             if data is None:
@@ -232,7 +213,6 @@ class PageUpdate:
 
         page_update = cls(
             title=title,
-            project_id=project_id,
             summary=summary,
             category=category,
             tags=tags,

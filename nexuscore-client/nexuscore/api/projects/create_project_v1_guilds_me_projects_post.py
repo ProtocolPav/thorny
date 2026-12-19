@@ -67,7 +67,7 @@ def sync_detailed(
 ) -> Response[HTTPValidationError | ProjectOut]:
     """Create Project
 
-     Creates a new project with a status, members and content.
+     Creates a new project with a status, members and an unpublished wiki page.
 
     Args:
         body (ProjectIn):
@@ -98,7 +98,7 @@ def sync(
 ) -> HTTPValidationError | ProjectOut | None:
     """Create Project
 
-     Creates a new project with a status, members and content.
+     Creates a new project with a status, members and an unpublished wiki page.
 
     Args:
         body (ProjectIn):
@@ -124,7 +124,7 @@ async def asyncio_detailed(
 ) -> Response[HTTPValidationError | ProjectOut]:
     """Create Project
 
-     Creates a new project with a status, members and content.
+     Creates a new project with a status, members and an unpublished wiki page.
 
     Args:
         body (ProjectIn):
@@ -153,7 +153,7 @@ async def asyncio(
 ) -> HTTPValidationError | ProjectOut | None:
     """Create Project
 
-     Creates a new project with a status, members and content.
+     Creates a new project with a status, members and an unpublished wiki page.
 
     Args:
         body (ProjectIn):

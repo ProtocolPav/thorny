@@ -276,7 +276,7 @@ def project_application_embed(project: nexus.Project, project_data: dict, thorny
 
 
 def project_embed(project: nexus.Project) -> discord.Embed:
-    wiki_page = f"https://everthorn.net/wiki/{project.project_id}"
+    wiki_page = f"https://everthorn.net/wiki/{project.wiki_slug}"
     members = [f"<@{x}>" for x in project.members]
     status = f"Project is {project.status.capitalize()}"
 
@@ -299,6 +299,9 @@ def project_embed(project: nexus.Project) -> discord.Embed:
                                f"**Dimension:** {project.dimension.split('minecraft:')[-1]}\n"
                                f"**Project Members:** {', '.join(members)}",
                          inline=False)
+
+    if project.cover_image:
+        info_embed.set_image(url=project.cover_image)
 
     return info_embed
 
