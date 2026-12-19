@@ -8,6 +8,7 @@ from datetime import UTC, datetime, timedelta
 import time
 import giphy_client
 import random
+from urllib.parse import quote
 
 from dateutil import relativedelta
 from discord import MediaGalleryItem
@@ -906,5 +907,35 @@ def project_complete_warn():
                                       f"It's great that you're done with your project, but I just wanna make sure "
                                       f"that you are really, 100% done.\n"
                                       f"**Once you mark a project as complete, you can't undo it!**")
+
+    return embed
+
+
+def rollback_embed(rollback: nexus.Rollback) -> discord.Embed:
+    """
+    A player's finished Rollback, with their share card as the image.
+    Only use this once the player has completed their Rollback, the card doesn't exist before that.
+    """
+    title = rollback.title
+    data = rollback.data
+
+    embed = discord.Embed(
+        colour=0xE3B341,
+        title=f"{rollback.gamertag} is {title.get('name', 'a Thornian')}",
+        description=f"{title.get('reason', '')}\n-# 1 of {title.get('rarity', '?')} in Everthorn".strip()
+    )
+
+    hours = round((data.get('playtime') or {}).get('total_seconds', 0) / 3600)
+    blocks_mined = (data.get('mining') or {}).get('blocks_mined', 0)
+    deaths = (data.get('deaths') or {}).get('deaths', 0)
+    streak = (data.get('quests') or {}).get('longest_daily_streak', 0)
+
+    embed.add_field(name='⏰ Hours Played', value=f"{hours:,}")
+    embed.add_field(name='⛏️ Blocks Mined', value=f"{blocks_mined:,}")
+    embed.add_field(name='💀 Deaths', value=f"{deaths:,}")
+    embed.add_field(name='📅 Longest Daily Quest Streak', value=f"{streak:,} day{'s' if streak != 1 else ''}")
+
+    embed.set_image(url=f"https://everthorn.net/api/rollback/card/{quote(rollback.gamertag, safe='')}")
+    embed.set_footer(text=f"Rollback {rollback.year} • everthorn.net/rollback")
 
     return embed

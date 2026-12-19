@@ -2,6 +2,7 @@ import discord
 from discord import Interaction
 from discord.ui import Item, View, Select, Button
 from datetime import date
+from urllib.parse import quote
 
 from nexuscore.models import StatusEnum
 
@@ -526,3 +527,11 @@ class FailQuest(View):
                                                                                 self.thorny_guild.currency_emoji))
         else:
             raise thorny_errors.WrongUser
+
+
+class RollbackShare(View):
+    """A link button to a player's Rollback share page"""
+    def __init__(self, gamertag: str):
+        super().__init__(timeout=None)
+        self.add_item(Button(label='Open Rollback', emoji='🎞️',
+                             url=f"https://everthorn.net/rollback/u/{quote(gamertag, safe='')}"))
