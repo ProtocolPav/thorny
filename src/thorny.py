@@ -174,6 +174,7 @@ thorny.add_cog(modules.Playtime(thorny))
 thorny.add_cog(modules.Level(thorny))
 thorny.add_cog(modules.Leaderboard(thorny))
 thorny.add_cog(modules.Other(thorny))
+thorny.add_cog(modules.Rollback(thorny))
 
 # Start Tasks
 birthday_checker.start()
