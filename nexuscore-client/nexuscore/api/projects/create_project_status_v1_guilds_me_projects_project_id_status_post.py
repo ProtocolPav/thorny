@@ -13,7 +13,7 @@ from ...types import Response
 
 
 def _get_kwargs(
-    project_id: str,
+    project_id: int,
     *,
     body: StatusIn,
 ) -> dict[str, Any]:
@@ -65,7 +65,7 @@ def _build_response(
 
 
 def sync_detailed(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
     body: StatusIn,
@@ -74,10 +74,10 @@ def sync_detailed(
 
      New Project Status
 
-    Insert a new project status.
+    Insert a new project status. Accepting (ongoing) or completing a project publishes its wiki page.
 
     Args:
-        project_id (str):
+        project_id (int):
         body (StatusIn):
 
     Raises:
@@ -101,7 +101,7 @@ def sync_detailed(
 
 
 def sync(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
     body: StatusIn,
@@ -110,10 +110,10 @@ def sync(
 
      New Project Status
 
-    Insert a new project status.
+    Insert a new project status. Accepting (ongoing) or completing a project publishes its wiki page.
 
     Args:
-        project_id (str):
+        project_id (int):
         body (StatusIn):
 
     Raises:
@@ -132,7 +132,7 @@ def sync(
 
 
 async def asyncio_detailed(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
     body: StatusIn,
@@ -141,10 +141,10 @@ async def asyncio_detailed(
 
      New Project Status
 
-    Insert a new project status.
+    Insert a new project status. Accepting (ongoing) or completing a project publishes its wiki page.
 
     Args:
-        project_id (str):
+        project_id (int):
         body (StatusIn):
 
     Raises:
@@ -166,7 +166,7 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    project_id: str,
+    project_id: int,
     *,
     client: AuthenticatedClient,
     body: StatusIn,
@@ -175,10 +175,10 @@ async def asyncio(
 
      New Project Status
 
-    Insert a new project status.
+    Insert a new project status. Accepting (ongoing) or completing a project publishes its wiki page.
 
     Args:
-        project_id (str):
+        project_id (int):
         body (StatusIn):
 
     Raises:
