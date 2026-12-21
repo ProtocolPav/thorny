@@ -19,8 +19,8 @@ class UserOut:
     """
     Attributes:
         thorny_id (int): The ThornyID of a user. This is a unique number
-        user_id (int): The Discord user ID.
-        guild_id (int): The Discord guild ID this user is registered in.
+        user_id (str): The Discord user ID.
+        guild_id (str): The Discord guild ID this user is registered in.
         join_date (datetime.date): The date the ThornyID was created. Usually when a user joins the guild
         username (None | str):
         birthday (datetime.date | None):
@@ -42,8 +42,8 @@ class UserOut:
     """
 
     thorny_id: int
-    user_id: int
-    guild_id: int
+    user_id: str
+    guild_id: str
     join_date: datetime.date
     username: None | str
     birthday: datetime.date | None

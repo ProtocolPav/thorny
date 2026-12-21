@@ -15,12 +15,12 @@ class LeaderboardEntry:
     Attributes:
         value (float | int): The value of the leaderboard, if it's playtime then it is seconds, etc.
         thorny_id (int):
-        discord_id (int):
+        discord_id (str): The Discord user ID
     """
 
     value: float | int
     thorny_id: int
-    discord_id: int
+    discord_id: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

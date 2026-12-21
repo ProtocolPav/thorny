@@ -17,7 +17,7 @@ class ProjectUpdate:
     """
     Attributes:
         name (None | str | Unset):
-        thread_id (int | None | Unset):
+        thread_id (int | None | str | Unset):
         coordinates (list[int] | None | Unset):
         description (None | str | Unset):
         completed_on (datetime.date | None | Unset):
@@ -27,7 +27,7 @@ class ProjectUpdate:
     """
 
     name: None | str | Unset = UNSET
-    thread_id: int | None | Unset = UNSET
+    thread_id: int | None | str | Unset = UNSET
     coordinates: list[int] | None | Unset = UNSET
     description: None | str | Unset = UNSET
     completed_on: datetime.date | None | Unset = UNSET
@@ -43,7 +43,7 @@ class ProjectUpdate:
         else:
             name = self.name
 
-        thread_id: int | None | Unset
+        thread_id: int | None | str | Unset
         if isinstance(self.thread_id, Unset):
             thread_id = UNSET
         else:
@@ -125,12 +125,12 @@ class ProjectUpdate:
 
         name = _parse_name(d.pop("name", UNSET))
 
-        def _parse_thread_id(data: object) -> int | None | Unset:
+        def _parse_thread_id(data: object) -> int | None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(int | None | str | Unset, data)
 
         thread_id = _parse_thread_id(d.pop("thread_id", UNSET))
 

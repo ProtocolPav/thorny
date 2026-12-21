@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,18 +16,19 @@ class ClientCreateRequest:
     """
     Attributes:
         client_name (str): The name of the client
-        guild_id (int): The guild ID of the client
+        guild_id (int | str): The guild ID of the client
         scopes (list[Scope]): The requested scopes of the client
     """
 
     client_name: str
-    guild_id: int
+    guild_id: int | str
     scopes: list[Scope]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         client_name = self.client_name
 
+        guild_id: int | str
         guild_id = self.guild_id
 
         scopes = []
@@ -52,7 +53,10 @@ class ClientCreateRequest:
         d = dict(src_dict)
         client_name = d.pop("client_name")
 
-        guild_id = d.pop("guild_id")
+        def _parse_guild_id(data: object) -> int | str:
+            return cast(int | str, data)
+
+        guild_id = _parse_guild_id(d.pop("guild_id"))
 
         scopes = []
         _scopes = d.pop("scopes")

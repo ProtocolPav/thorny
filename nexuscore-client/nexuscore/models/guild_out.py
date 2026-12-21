@@ -18,7 +18,7 @@ T = TypeVar("T", bound="GuildOut")
 class GuildOut:
     """
     Attributes:
-        guild_id (int): The Discord guild ID
+        guild_id (str): The Discord guild ID
         name (str): The name of the guild
         currency_name (str): The guild's currency name (plural)
         currency_emoji (str): The emoji of the guild's currency
@@ -31,7 +31,7 @@ class GuildOut:
         features (list[FeatureOut]):
     """
 
-    guild_id: int
+    guild_id: str
     name: str
     currency_name: str
     currency_emoji: str

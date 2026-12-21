@@ -15,7 +15,7 @@ class OnlineMember:
     """
     Attributes:
         thorny_id (int): The ThornyID of the user
-        user_id (int): The Discord ID of the user
+        user_id (str): The Discord ID of the user
         session (datetime.datetime): The date and time when the session started
         username (str): The username of the user
         whitelist (str): The gamertag of the user
@@ -26,7 +26,7 @@ class OnlineMember:
     """
 
     thorny_id: int
-    user_id: int
+    user_id: str
     session: datetime.datetime
     username: str
     whitelist: str

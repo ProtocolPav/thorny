@@ -38,7 +38,7 @@ class DailyTemplateOut:
         targets (list[KillTargetOption | MineTargetOption | ScriptEventTargetOption | VisitTargetOption]): The possible
             targets. Target types must equal `objective_type`.
         template_id (int): The daily template ID
-        guild_id (int): The guild this template belongs to
+        guild_id (str): The guild this template belongs to
         created_at (datetime.datetime):
         enabled (bool | Unset): Whether this template can be chosen Default: True.
         weight (int | Unset): Relative chance of this template being chosen Default: 1.
@@ -60,7 +60,7 @@ class DailyTemplateOut:
     objective_type: DailyTemplateOutObjectiveType
     targets: list[KillTargetOption | MineTargetOption | ScriptEventTargetOption | VisitTargetOption]
     template_id: int
-    guild_id: int
+    guild_id: str
     created_at: datetime.datetime
     enabled: bool | Unset = True
     weight: int | Unset = 1

@@ -17,7 +17,7 @@ class BodyGetTokenAuthTokenPost:
     Attributes:
         grant_type (str | Unset): The grant type, always `client_credentials` Default: 'client_credentials'.
         scope (str | Unset): The scopes to request. Leave empty for all available scopes. Default: ''.
-        guild_id (int | None | Unset): The guild ID to request a token for.
+        guild_id (int | None | str | Unset): The guild ID to request a token for.
             > [!warning]
             > Used only for master clients looking to perform guild-scoped actions.
         client_id (None | str | Unset): The client ID
@@ -26,7 +26,7 @@ class BodyGetTokenAuthTokenPost:
 
     grant_type: str | Unset = "client_credentials"
     scope: str | Unset = ""
-    guild_id: int | None | Unset = UNSET
+    guild_id: int | None | str | Unset = UNSET
     client_id: None | str | Unset = UNSET
     client_secret: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -36,7 +36,7 @@ class BodyGetTokenAuthTokenPost:
 
         scope = self.scope
 
-        guild_id: int | None | Unset
+        guild_id: int | None | str | Unset
         if isinstance(self.guild_id, Unset):
             guild_id = UNSET
         else:
@@ -77,12 +77,12 @@ class BodyGetTokenAuthTokenPost:
 
         scope = d.pop("scope", UNSET)
 
-        def _parse_guild_id(data: object) -> int | None | Unset:
+        def _parse_guild_id(data: object) -> int | None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(int | None | Unset, data)
+            return cast(int | None | str | Unset, data)
 
         guild_id = _parse_guild_id(d.pop("guild_id", UNSET))
 

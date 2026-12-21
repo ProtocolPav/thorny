@@ -20,6 +20,7 @@ from nexuscore.api.leaderboards import (
 from nexuscore.models import GuildIn, GuildUpdate
 
 from src import thorny_errors
+from src.utils import snowflake
 
 
 @dataclass
@@ -33,6 +34,9 @@ class Channel:
     channel_type: str
     channel_id: int
 
+    def __post_init__(self):
+        self.channel_id = snowflake(self.channel_id)
+
 
 @dataclass
 class OnlineUser:
@@ -45,6 +49,9 @@ class OnlineUser:
     dimension: str
     hidden: bool
     xuid: Optional[str]
+
+    def __post_init__(self):
+        self.user_id = snowflake(self.user_id)
 
 
 @dataclass
@@ -61,6 +68,9 @@ class ThornyGuild:
     active: bool
     features: list[Feature]
     channels: list[Channel]
+
+    def __post_init__(self):
+        self.guild_id = snowflake(self.guild_id)
 
     @classmethod
     async def __create_new_guild(cls, api: AuthenticatedClient, guild: discord.Guild):

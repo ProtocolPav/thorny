@@ -13,13 +13,13 @@ T = TypeVar("T", bound="WorldOut")
 class WorldOut:
     """
     Attributes:
-        guild_id (int): The guild ID that corresponds to this world
+        guild_id (str): The guild ID that corresponds to this world
         overworld_border (float): The Overworld border size
         nether_border (float): The Nether border size
         end_border (float): The End border size
     """
 
-    guild_id: int
+    guild_id: str
     overworld_border: float
     nether_border: float
     end_border: float

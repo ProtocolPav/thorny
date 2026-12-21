@@ -19,7 +19,7 @@ def _get_kwargs(
     cursor: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
     thorny_ids: list[int] | None | Unset = UNSET,
-    user_ids: list[int] | None | Unset = UNSET,
+    user_ids: list[int | str] | None | Unset = UNSET,
     gamertags: list[str] | None | Unset = UNSET,
     xuids: list[str] | None | Unset = UNSET,
     active: bool | None | Unset = True,
@@ -72,11 +72,15 @@ def _get_kwargs(
         json_thorny_ids = thorny_ids
     params["thorny_ids"] = json_thorny_ids
 
-    json_user_ids: list[int] | None | Unset
+    json_user_ids: list[int | str] | None | Unset
     if isinstance(user_ids, Unset):
         json_user_ids = UNSET
     elif isinstance(user_ids, list):
-        json_user_ids = user_ids
+        json_user_ids = []
+        for user_ids_type_0_item_data in user_ids:
+            user_ids_type_0_item: int | str
+            user_ids_type_0_item = user_ids_type_0_item_data
+            json_user_ids.append(user_ids_type_0_item)
 
     else:
         json_user_ids = user_ids
@@ -302,7 +306,7 @@ def sync_detailed(
     cursor: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
     thorny_ids: list[int] | None | Unset = UNSET,
-    user_ids: list[int] | None | Unset = UNSET,
+    user_ids: list[int | str] | None | Unset = UNSET,
     gamertags: list[str] | None | Unset = UNSET,
     xuids: list[str] | None | Unset = UNSET,
     active: bool | None | Unset = True,
@@ -344,7 +348,7 @@ def sync_detailed(
         search (None | str | Unset): Case-insensitive partial match on username, gamertag and
             whitelist
         thorny_ids (list[int] | None | Unset): Only these ThornyIDs
-        user_ids (list[int] | None | Unset): Only these Discord user IDs
+        user_ids (list[int | str] | None | Unset): Only these Discord user IDs
         gamertags (list[str] | None | Unset): Exact gamertag match, ignoring case
         xuids (list[str] | None | Unset): Only these XUIDs
         active (bool | None | Unset): In the guild or not. Defaults to true; pass false for users
@@ -424,7 +428,7 @@ def sync(
     cursor: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
     thorny_ids: list[int] | None | Unset = UNSET,
-    user_ids: list[int] | None | Unset = UNSET,
+    user_ids: list[int | str] | None | Unset = UNSET,
     gamertags: list[str] | None | Unset = UNSET,
     xuids: list[str] | None | Unset = UNSET,
     active: bool | None | Unset = True,
@@ -466,7 +470,7 @@ def sync(
         search (None | str | Unset): Case-insensitive partial match on username, gamertag and
             whitelist
         thorny_ids (list[int] | None | Unset): Only these ThornyIDs
-        user_ids (list[int] | None | Unset): Only these Discord user IDs
+        user_ids (list[int | str] | None | Unset): Only these Discord user IDs
         gamertags (list[str] | None | Unset): Exact gamertag match, ignoring case
         xuids (list[str] | None | Unset): Only these XUIDs
         active (bool | None | Unset): In the guild or not. Defaults to true; pass false for users
@@ -541,7 +545,7 @@ async def asyncio_detailed(
     cursor: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
     thorny_ids: list[int] | None | Unset = UNSET,
-    user_ids: list[int] | None | Unset = UNSET,
+    user_ids: list[int | str] | None | Unset = UNSET,
     gamertags: list[str] | None | Unset = UNSET,
     xuids: list[str] | None | Unset = UNSET,
     active: bool | None | Unset = True,
@@ -583,7 +587,7 @@ async def asyncio_detailed(
         search (None | str | Unset): Case-insensitive partial match on username, gamertag and
             whitelist
         thorny_ids (list[int] | None | Unset): Only these ThornyIDs
-        user_ids (list[int] | None | Unset): Only these Discord user IDs
+        user_ids (list[int | str] | None | Unset): Only these Discord user IDs
         gamertags (list[str] | None | Unset): Exact gamertag match, ignoring case
         xuids (list[str] | None | Unset): Only these XUIDs
         active (bool | None | Unset): In the guild or not. Defaults to true; pass false for users
@@ -661,7 +665,7 @@ async def asyncio(
     cursor: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
     thorny_ids: list[int] | None | Unset = UNSET,
-    user_ids: list[int] | None | Unset = UNSET,
+    user_ids: list[int | str] | None | Unset = UNSET,
     gamertags: list[str] | None | Unset = UNSET,
     xuids: list[str] | None | Unset = UNSET,
     active: bool | None | Unset = True,
@@ -703,7 +707,7 @@ async def asyncio(
         search (None | str | Unset): Case-insensitive partial match on username, gamertag and
             whitelist
         thorny_ids (list[int] | None | Unset): Only these ThornyIDs
-        user_ids (list[int] | None | Unset): Only these Discord user IDs
+        user_ids (list[int | str] | None | Unset): Only these Discord user IDs
         gamertags (list[str] | None | Unset): Exact gamertag match, ignoring case
         xuids (list[str] | None | Unset): Only these XUIDs
         active (bool | None | Unset): In the guild or not. Defaults to true; pass false for users

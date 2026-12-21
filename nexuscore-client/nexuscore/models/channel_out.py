@@ -14,11 +14,11 @@ class ChannelOut:
     """
     Attributes:
         channel_type (str): The type of channel
-        channel_id (int): The channel ID
+        channel_id (str): The channel ID
     """
 
     channel_type: str
-    channel_id: int
+    channel_id: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

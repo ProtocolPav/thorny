@@ -22,7 +22,7 @@ class ProjectOut:
     Attributes:
         project_id (int): The ID of the project
         name (str): The name of the project
-        thread_id (int | None):
+        thread_id (None | str):
         coordinates (list[int]): The coordinates of the project
         description (str): A short description of the project
         completed_on (datetime.date | None):
@@ -38,7 +38,7 @@ class ProjectOut:
 
     project_id: int
     name: str
-    thread_id: int | None
+    thread_id: None | str
     coordinates: list[int]
     description: str
     completed_on: datetime.date | None
@@ -57,7 +57,7 @@ class ProjectOut:
 
         name = self.name
 
-        thread_id: int | None
+        thread_id: None | str
         thread_id = self.thread_id
 
         coordinates = self.coordinates
@@ -124,10 +124,10 @@ class ProjectOut:
 
         name = d.pop("name")
 
-        def _parse_thread_id(data: object) -> int | None:
+        def _parse_thread_id(data: object) -> None | str:
             if data is None:
                 return data
-            return cast(int | None, data)
+            return cast(None | str, data)
 
         thread_id = _parse_thread_id(d.pop("thread_id"))
 

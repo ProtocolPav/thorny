@@ -7,6 +7,7 @@ from nexuscore import AuthenticatedClient
 from nexuscore.models import ProjectIn, ProjectUpdate, StatusEnum, StatusIn
 
 from src import thorny_errors
+from src.utils import snowflake
 
 from nexuscore.api.projects import (
     list_projects_v1_guilds_me_projects_get,
@@ -23,7 +24,7 @@ class Project:
     name: str
     description: str
     coordinates: tuple[int, int, int]
-    thread_id: int
+    thread_id: Optional[int]
     started_on: date
     completed_on: date
     dimension: str
@@ -32,6 +33,9 @@ class Project:
     members: list[int]
     status: str
     status_since: datetime
+
+    def __post_init__(self):
+        self.thread_id = snowflake(self.thread_id)
 
     @classmethod
     async def create_new_project(cls, api: AuthenticatedClient, name: str, description: str, coordinates: list[int], owner_id: int, dimension: str):

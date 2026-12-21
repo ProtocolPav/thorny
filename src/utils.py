@@ -1,4 +1,13 @@
 from datetime import date, datetime, timedelta
+from typing import Optional
+
+
+def snowflake(value: int | str | None) -> Optional[int]:
+    """
+    Nexuscore returns Discord IDs as strings, so JavaScript clients don't round them.
+    discord.py looks channels, members and threads up by int, so turn them back.
+    """
+    return int(value) if value is not None else None
 
 
 def datetime_to_string(time: date | datetime | timedelta | None):

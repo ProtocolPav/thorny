@@ -13,15 +13,16 @@ T = TypeVar("T", bound="UserIn")
 class UserIn:
     """
     Attributes:
-        user_id (int): The Discord user ID.
+        user_id (int | str): The Discord user ID.
         username (None | str):
     """
 
-    user_id: int
+    user_id: int | str
     username: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        user_id: int | str
         user_id = self.user_id
 
         username: None | str
@@ -41,7 +42,11 @@ class UserIn:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        user_id = d.pop("user_id")
+
+        def _parse_user_id(data: object) -> int | str:
+            return cast(int | str, data)
+
+        user_id = _parse_user_id(d.pop("user_id"))
 
         def _parse_username(data: object) -> None | str:
             if data is None:

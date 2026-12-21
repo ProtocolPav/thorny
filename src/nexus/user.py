@@ -15,6 +15,7 @@ from nexuscore.api.users import (
 from nexuscore.models import UserIn, UserUpdate
 
 from src import thorny_errors
+from src.utils import snowflake
 
 from src.nexus.playtime import Playtime
 from src.nexus.profile import Profile
@@ -49,6 +50,10 @@ class ThornyUser:
     playtime: Playtime = Playtime
     quest: QuestProgress = QuestProgress
     interactions: Interactions = Interactions
+
+    def __post_init__(self):
+        self.user_id = snowflake(self.user_id)
+        self.guild_id = snowflake(self.guild_id)
 
 
     @staticmethod
@@ -127,7 +132,7 @@ class ThornyUser:
     async def get_discord_id(cls, api: AuthenticatedClient, thorny_id: int):
         user_response = await get_user_v1_guilds_me_users_thorny_id_get.asyncio_detailed(thorny_id, client=api)
 
-        return user_response.parsed.user_id
+        return snowflake(user_response.parsed.user_id)
 
     async def update(self, api: AuthenticatedClient):
         data = UserUpdate(

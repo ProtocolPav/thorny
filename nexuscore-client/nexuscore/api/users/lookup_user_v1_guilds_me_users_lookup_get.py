@@ -14,7 +14,7 @@ def _get_kwargs(
     *,
     gamertag: str | Unset = UNSET,
     whitelist: str | Unset = UNSET,
-    discord_id: int | Unset = UNSET,
+    discord_id: int | None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -23,7 +23,12 @@ def _get_kwargs(
 
     params["whitelist"] = whitelist
 
-    params["discord_id"] = discord_id
+    json_discord_id: int | None | str | Unset
+    if isinstance(discord_id, Unset):
+        json_discord_id = UNSET
+    else:
+        json_discord_id = discord_id
+    params["discord_id"] = json_discord_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -71,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     gamertag: str | Unset = UNSET,
     whitelist: str | Unset = UNSET,
-    discord_id: int | Unset = UNSET,
+    discord_id: int | None | str | Unset = UNSET,
 ) -> Response[HTTPValidationError | UserOut]:
     """Lookup User
 
@@ -81,7 +86,7 @@ def sync_detailed(
     Args:
         gamertag (str | Unset):
         whitelist (str | Unset):
-        discord_id (int | Unset):
+        discord_id (int | None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,7 +114,7 @@ def sync(
     client: AuthenticatedClient,
     gamertag: str | Unset = UNSET,
     whitelist: str | Unset = UNSET,
-    discord_id: int | Unset = UNSET,
+    discord_id: int | None | str | Unset = UNSET,
 ) -> HTTPValidationError | UserOut | None:
     """Lookup User
 
@@ -119,7 +124,7 @@ def sync(
     Args:
         gamertag (str | Unset):
         whitelist (str | Unset):
-        discord_id (int | Unset):
+        discord_id (int | None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -142,7 +147,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     gamertag: str | Unset = UNSET,
     whitelist: str | Unset = UNSET,
-    discord_id: int | Unset = UNSET,
+    discord_id: int | None | str | Unset = UNSET,
 ) -> Response[HTTPValidationError | UserOut]:
     """Lookup User
 
@@ -152,7 +157,7 @@ async def asyncio_detailed(
     Args:
         gamertag (str | Unset):
         whitelist (str | Unset):
-        discord_id (int | Unset):
+        discord_id (int | None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -178,7 +183,7 @@ async def asyncio(
     client: AuthenticatedClient,
     gamertag: str | Unset = UNSET,
     whitelist: str | Unset = UNSET,
-    discord_id: int | Unset = UNSET,
+    discord_id: int | None | str | Unset = UNSET,
 ) -> HTTPValidationError | UserOut | None:
     """Lookup User
 
@@ -188,7 +193,7 @@ async def asyncio(
     Args:
         gamertag (str | Unset):
         whitelist (str | Unset):
-        discord_id (int | Unset):
+        discord_id (int | None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
