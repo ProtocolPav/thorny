@@ -65,12 +65,14 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: QuestProgressIn,
 ) -> Response[HTTPValidationError | QuestProgressOut]:
-    r"""Create Quest Progress
+    """Create Quest Progress
 
      Create New Quest Progress
 
     Adds a new quest to a user, tracking their progress.
-    Automatically sets the quest progress to \"active\".
+    The progress is `active` and every objective starts `pending`: the game client starts
+    the first objective (setting its `start_time`) once the player is actually playing.
+    The quest's `start_time` is the first objective's, so it stays null until then.
 
     Quests can only be accepted while they are running, and daily quests only once per user.
 
@@ -101,12 +103,14 @@ def sync(
     client: AuthenticatedClient,
     body: QuestProgressIn,
 ) -> HTTPValidationError | QuestProgressOut | None:
-    r"""Create Quest Progress
+    """Create Quest Progress
 
      Create New Quest Progress
 
     Adds a new quest to a user, tracking their progress.
-    Automatically sets the quest progress to \"active\".
+    The progress is `active` and every objective starts `pending`: the game client starts
+    the first objective (setting its `start_time`) once the player is actually playing.
+    The quest's `start_time` is the first objective's, so it stays null until then.
 
     Quests can only be accepted while they are running, and daily quests only once per user.
 
@@ -132,12 +136,14 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: QuestProgressIn,
 ) -> Response[HTTPValidationError | QuestProgressOut]:
-    r"""Create Quest Progress
+    """Create Quest Progress
 
      Create New Quest Progress
 
     Adds a new quest to a user, tracking their progress.
-    Automatically sets the quest progress to \"active\".
+    The progress is `active` and every objective starts `pending`: the game client starts
+    the first objective (setting its `start_time`) once the player is actually playing.
+    The quest's `start_time` is the first objective's, so it stays null until then.
 
     Quests can only be accepted while they are running, and daily quests only once per user.
 
@@ -166,12 +172,14 @@ async def asyncio(
     client: AuthenticatedClient,
     body: QuestProgressIn,
 ) -> HTTPValidationError | QuestProgressOut | None:
-    r"""Create Quest Progress
+    """Create Quest Progress
 
      Create New Quest Progress
 
     Adds a new quest to a user, tracking their progress.
-    Automatically sets the quest progress to \"active\".
+    The progress is `active` and every objective starts `pending`: the game client starts
+    the first objective (setting its `start_time`) once the player is actually playing.
+    The quest's `start_time` is the first objective's, so it stays null until then.
 
     Quests can only be accepted while they are running, and daily quests only once per user.
 

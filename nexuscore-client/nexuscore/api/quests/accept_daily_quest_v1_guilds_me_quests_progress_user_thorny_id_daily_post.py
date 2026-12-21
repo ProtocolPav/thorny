@@ -62,12 +62,19 @@ def sync_detailed(
 ) -> Response[HTTPValidationError | QuestProgressOut]:
     """Accept Daily Quest
 
-     Accept Today's Daily Quest
+     Accept Daily Quest
 
-    Accepts today's daily quest for the user. Safe to call repeatedly:
-    if the user already accepted it, their existing progress is returned,
-    whatever its status (active, completed, failed or abandoned).
-    Clients that support daily quests should call this when a player joins.
+    Returns the user's current daily quest progress, accepting today's daily if needed.
+    Players have one daily at a time: while consecutive dailies overlap, an unfinished
+    daily from the previous day is returned until it is finished or expires. After that,
+    today's daily is accepted.
+
+    Safe to call repeatedly: if the user already accepted today's daily, their existing
+    progress is returned, whatever its status (active, completed, failed or abandoned).
+    Clients should call this when a player joins, and again when their daily finishes.
+
+    A newly accepted daily has every objective `pending`, as with any other quest:
+    the game client starts the first one.
 
     Args:
         thorny_id (int):
@@ -98,12 +105,19 @@ def sync(
 ) -> HTTPValidationError | QuestProgressOut | None:
     """Accept Daily Quest
 
-     Accept Today's Daily Quest
+     Accept Daily Quest
 
-    Accepts today's daily quest for the user. Safe to call repeatedly:
-    if the user already accepted it, their existing progress is returned,
-    whatever its status (active, completed, failed or abandoned).
-    Clients that support daily quests should call this when a player joins.
+    Returns the user's current daily quest progress, accepting today's daily if needed.
+    Players have one daily at a time: while consecutive dailies overlap, an unfinished
+    daily from the previous day is returned until it is finished or expires. After that,
+    today's daily is accepted.
+
+    Safe to call repeatedly: if the user already accepted today's daily, their existing
+    progress is returned, whatever its status (active, completed, failed or abandoned).
+    Clients should call this when a player joins, and again when their daily finishes.
+
+    A newly accepted daily has every objective `pending`, as with any other quest:
+    the game client starts the first one.
 
     Args:
         thorny_id (int):
@@ -129,12 +143,19 @@ async def asyncio_detailed(
 ) -> Response[HTTPValidationError | QuestProgressOut]:
     """Accept Daily Quest
 
-     Accept Today's Daily Quest
+     Accept Daily Quest
 
-    Accepts today's daily quest for the user. Safe to call repeatedly:
-    if the user already accepted it, their existing progress is returned,
-    whatever its status (active, completed, failed or abandoned).
-    Clients that support daily quests should call this when a player joins.
+    Returns the user's current daily quest progress, accepting today's daily if needed.
+    Players have one daily at a time: while consecutive dailies overlap, an unfinished
+    daily from the previous day is returned until it is finished or expires. After that,
+    today's daily is accepted.
+
+    Safe to call repeatedly: if the user already accepted today's daily, their existing
+    progress is returned, whatever its status (active, completed, failed or abandoned).
+    Clients should call this when a player joins, and again when their daily finishes.
+
+    A newly accepted daily has every objective `pending`, as with any other quest:
+    the game client starts the first one.
 
     Args:
         thorny_id (int):
@@ -163,12 +184,19 @@ async def asyncio(
 ) -> HTTPValidationError | QuestProgressOut | None:
     """Accept Daily Quest
 
-     Accept Today's Daily Quest
+     Accept Daily Quest
 
-    Accepts today's daily quest for the user. Safe to call repeatedly:
-    if the user already accepted it, their existing progress is returned,
-    whatever its status (active, completed, failed or abandoned).
-    Clients that support daily quests should call this when a player joins.
+    Returns the user's current daily quest progress, accepting today's daily if needed.
+    Players have one daily at a time: while consecutive dailies overlap, an unfinished
+    daily from the previous day is returned until it is finished or expires. After that,
+    today's daily is accepted.
+
+    Safe to call repeatedly: if the user already accepted today's daily, their existing
+    progress is returned, whatever its status (active, completed, failed or abandoned).
+    Clients should call this when a player joins, and again when their daily finishes.
+
+    A newly accepted daily has every objective `pending`, as with any other quest:
+    the game client starts the first one.
 
     Args:
         thorny_id (int):

@@ -25,8 +25,11 @@ class QuestStatisticsOut:
         title (str): The quest title
         quest_type (str): The quest type
         total_accepts (int): Total number of times this quest has been accepted
-        total_pending (int): Players who accepted but never started the quest
-        total_started (int): Players who actively began working on objectives
+        total_pending (int): Players who accepted the quest and haven't started it yet. Attempts that ended before being
+            started aren't included
+        total_playing (int): Players who started the quest and haven't finished it yet
+        total_started (int): Players who started the quest, i.e. began its first objective, whether or not they have
+            finished it
         total_completed (int): Players who completed the quest
         total_failed (int): Players who genuinely failed the quest
         total_abandoned (int): Players who dropped the quest, or whose quest expired unfinished
@@ -50,6 +53,7 @@ class QuestStatisticsOut:
     quest_type: str
     total_accepts: int
     total_pending: int
+    total_playing: int
     total_started: int
     total_completed: int
     total_failed: int
@@ -77,6 +81,8 @@ class QuestStatisticsOut:
         total_accepts = self.total_accepts
 
         total_pending = self.total_pending
+
+        total_playing = self.total_playing
 
         total_started = self.total_started
 
@@ -142,6 +148,7 @@ class QuestStatisticsOut:
                 "quest_type": quest_type,
                 "total_accepts": total_accepts,
                 "total_pending": total_pending,
+                "total_playing": total_playing,
                 "total_started": total_started,
                 "total_completed": total_completed,
                 "total_failed": total_failed,
@@ -182,6 +189,8 @@ class QuestStatisticsOut:
         total_accepts = d.pop("total_accepts")
 
         total_pending = d.pop("total_pending")
+
+        total_playing = d.pop("total_playing")
 
         total_started = d.pop("total_started")
 
@@ -264,6 +273,7 @@ class QuestStatisticsOut:
             quest_type=quest_type,
             total_accepts=total_accepts,
             total_pending=total_pending,
+            total_playing=total_playing,
             total_started=total_started,
             total_completed=total_completed,
             total_failed=total_failed,
