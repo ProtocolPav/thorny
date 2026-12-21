@@ -21,27 +21,17 @@ T = TypeVar("T", bound="QuestProgressUpdate")
 class QuestProgressUpdate:
     """
     Attributes:
-        start_time (datetime.datetime | None | Unset):
         end_time (datetime.datetime | None | Unset):
         status (None | QuestProgressUpdateStatusType0 | Unset):
         objectives (list[ObjectiveProgressUpdate] | None | Unset):
     """
 
-    start_time: datetime.datetime | None | Unset = UNSET
     end_time: datetime.datetime | None | Unset = UNSET
     status: None | QuestProgressUpdateStatusType0 | Unset = UNSET
     objectives: list[ObjectiveProgressUpdate] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        start_time: None | str | Unset
-        if isinstance(self.start_time, Unset):
-            start_time = UNSET
-        elif isinstance(self.start_time, datetime.datetime):
-            start_time = self.start_time.isoformat()
-        else:
-            start_time = self.start_time
-
         end_time: None | str | Unset
         if isinstance(self.end_time, Unset):
             end_time = UNSET
@@ -73,8 +63,6 @@ class QuestProgressUpdate:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if start_time is not UNSET:
-            field_dict["start_time"] = start_time
         if end_time is not UNSET:
             field_dict["end_time"] = end_time
         if status is not UNSET:
@@ -89,23 +77,6 @@ class QuestProgressUpdate:
         from ..models.objective_progress_update import ObjectiveProgressUpdate
 
         d = dict(src_dict)
-
-        def _parse_start_time(data: object) -> datetime.datetime | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                start_time_type_0_type_0 = datetime.datetime.fromisoformat(data)
-
-                return start_time_type_0_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
-
-        start_time = _parse_start_time(d.pop("start_time", UNSET))
 
         def _parse_end_time(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -164,7 +135,6 @@ class QuestProgressUpdate:
         objectives = _parse_objectives(d.pop("objectives", UNSET))
 
         quest_progress_update = cls(
-            start_time=start_time,
             end_time=end_time,
             status=status,
             objectives=objectives,

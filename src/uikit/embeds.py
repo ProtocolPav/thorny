@@ -276,7 +276,7 @@ def project_application_embed(project: nexus.Project, project_data: dict, thorny
 
 
 def project_embed(project: nexus.Project) -> discord.Embed:
-    wiki_page = f"https://everthorn.net/wiki/{project.project_id}"
+    wiki_page = f"https://everthorn.net/wiki/{project.wiki_slug}"
     members = [f"<@{x}>" for x in project.members]
     status = f"Project is {project.status.capitalize()}"
 
@@ -299,6 +299,9 @@ def project_embed(project: nexus.Project) -> discord.Embed:
                                f"**Dimension:** {project.dimension.split('minecraft:')[-1]}\n"
                                f"**Project Members:** {', '.join(members)}",
                          inline=False)
+
+    if project.cover_image:
+        info_embed.set_image(url=project.cover_image)
 
     return info_embed
 
@@ -710,23 +713,42 @@ def view_quest(quest: nexus.Quest, money_symbol: str, creator_member: discord.Me
     return embed
 
 
+def _current_objective(objectives: list['nexus.quest.Objective'],
+                       user_quest: QuestProgress) -> Optional['nexus.quest.Objective']:
+    """
+    The objective to show the user, from objectives sorted by order_index: the active
+    one, otherwise the last one they reached, otherwise the first.
+
+    A quest the user hasn't started in game yet has every objective pending, so its
+    first objective is shown like any other: whether it has started only matters to
+    Nexuscore's statistics.
+    """
+    def progress_for(o: 'nexus.quest.Objective'):
+        return user_quest.get_objective_progress(o.objective_id)
+
+    objective = next((o for o in objectives if (p := progress_for(o)) and p.status == 'active'), None)
+    if objective is None:
+        reached = [o for o in objectives if (p := progress_for(o)) and p.status != 'pending']
+        objective = reached[-1] if reached else (objectives[0] if objectives else None)
+
+    return objective
+
+
 def quest_progress(quest: nexus.Quest, user_quest: QuestProgress, money_symbol: str) -> Optional[discord.Embed]:
     """
-    Generates a Discord embed for the user's current active objective.
+    Generates a Discord embed for the user's current objective: the active one, or the
+    first one if they haven't started the quest in game yet.
     Objectives now support multiple targets; each is shown with individual
     progress matched via target_uuid.
     """
     sorted_objectives = sorted(quest.objectives, key=lambda x: x.order_index)
     total_objectives_count = len(sorted_objectives)
 
-    for index, objective in enumerate(sorted_objectives):
-        user_objective = user_quest.get_objective_progress(objective.objective_id)
+    objective = _current_objective(sorted_objectives, user_quest)
+    user_objective = user_quest.get_objective_progress(objective.objective_id) if objective else None
 
-        if not user_objective:
-            continue
-
-        if user_objective.status not in ['active', 'in_progress']:
-            continue
+    if objective and user_objective:
+        index = sorted_objectives.index(objective)
 
         # ── Meta ──────────────────────────────────────────────────
         tags = [x.capitalize() for x in quest.tags]
@@ -815,16 +837,9 @@ def daily_quest(quest: nexus.Quest, user_quest: QuestProgress, money_symbol: str
     objectives = sorted(quest.objectives, key=lambda x: x.order_index)
     total = len(objectives)
 
-    def progress_for(o: 'nexus.quest.Objective'):
-        return user_quest.get_objective_progress(o.objective_id)
-
-    objective = next((o for o in objectives if (p := progress_for(o)) and p.status == 'active'), None)
-    if objective is None:
-        reached = [o for o in objectives if (p := progress_for(o)) and p.status != 'pending']
-        objective = reached[-1] if reached else objectives[0]
-
+    objective = _current_objective(objectives, user_quest)
     index = objectives.index(objective)
-    user_objective = progress_for(objective)
+    user_objective = user_quest.get_objective_progress(objective.objective_id)
     multiple = total > 1
 
     match user_quest.status:

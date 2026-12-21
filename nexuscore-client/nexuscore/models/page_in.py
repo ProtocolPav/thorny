@@ -18,7 +18,6 @@ class PageIn:
     """
     Attributes:
         author_id (int): The ThornyID of the page author
-        project_id (None | str):
         slug (str): The URL-safe slug ID of the page
         title (str): The title of the wiki page
         summary (None | str):
@@ -31,7 +30,6 @@ class PageIn:
     """
 
     author_id: int
-    project_id: None | str
     slug: str
     title: str
     summary: None | str
@@ -45,9 +43,6 @@ class PageIn:
 
     def to_dict(self) -> dict[str, Any]:
         author_id = self.author_id
-
-        project_id: None | str
-        project_id = self.project_id
 
         slug = self.slug
 
@@ -74,7 +69,6 @@ class PageIn:
         field_dict.update(
             {
                 "author_id": author_id,
-                "project_id": project_id,
                 "slug": slug,
                 "title": title,
                 "summary": summary,
@@ -95,13 +89,6 @@ class PageIn:
 
         d = dict(src_dict)
         author_id = d.pop("author_id")
-
-        def _parse_project_id(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
-
-        project_id = _parse_project_id(d.pop("project_id"))
 
         slug = d.pop("slug")
 
@@ -133,7 +120,6 @@ class PageIn:
 
         page_in = cls(
             author_id=author_id,
-            project_id=project_id,
             slug=slug,
             title=title,
             summary=summary,

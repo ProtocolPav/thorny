@@ -24,11 +24,14 @@ class QuestProgressOut:
         thorny_id (int): The ThornyID of the user
         quest_id (int): The ID of the quest
         accept_time (datetime.datetime): The time that the user accepted this quest
-        start_time (datetime.datetime | None):
         end_time (datetime.datetime | None):
         status (QuestProgressOutStatus): The status of the quest.
+            - `active`: accepted and not finished. The player has started it once `start_time` is set
+            - `completed`: the player finished every objective
             - `failed`: the player genuinely failed (e.g. died, ran out of time)
             - `abandoned`: the player chose to drop the quest, or the quest expired while unfinished
+        start_time (datetime.datetime | None): The time the user actually started the quest: when their first objective
+            started. Null until then. Not stored: it is read from the objectives' start times
         objectives (list[ObjectiveProgressOut]):
     """
 
@@ -36,9 +39,9 @@ class QuestProgressOut:
     thorny_id: int
     quest_id: int
     accept_time: datetime.datetime
-    start_time: datetime.datetime | None
     end_time: datetime.datetime | None
     status: QuestProgressOutStatus
+    start_time: datetime.datetime | None
     objectives: list[ObjectiveProgressOut]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -51,12 +54,6 @@ class QuestProgressOut:
 
         accept_time = self.accept_time.isoformat()
 
-        start_time: None | str
-        if isinstance(self.start_time, datetime.datetime):
-            start_time = self.start_time.isoformat()
-        else:
-            start_time = self.start_time
-
         end_time: None | str
         if isinstance(self.end_time, datetime.datetime):
             end_time = self.end_time.isoformat()
@@ -64,6 +61,12 @@ class QuestProgressOut:
             end_time = self.end_time
 
         status = self.status.value
+
+        start_time: None | str
+        if isinstance(self.start_time, datetime.datetime):
+            start_time = self.start_time.isoformat()
+        else:
+            start_time = self.start_time
 
         objectives = []
         for objectives_item_data in self.objectives:
@@ -78,9 +81,9 @@ class QuestProgressOut:
                 "thorny_id": thorny_id,
                 "quest_id": quest_id,
                 "accept_time": accept_time,
-                "start_time": start_time,
                 "end_time": end_time,
                 "status": status,
+                "start_time": start_time,
                 "objectives": objectives,
             }
         )
@@ -100,21 +103,6 @@ class QuestProgressOut:
 
         accept_time = datetime.datetime.fromisoformat(d.pop("accept_time"))
 
-        def _parse_start_time(data: object) -> datetime.datetime | None:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                start_time_type_0_type_0 = datetime.datetime.fromisoformat(data)
-
-                return start_time_type_0_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None, data)
-
-        start_time = _parse_start_time(d.pop("start_time"))
-
         def _parse_end_time(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
@@ -132,6 +120,21 @@ class QuestProgressOut:
 
         status = QuestProgressOutStatus(d.pop("status"))
 
+        def _parse_start_time(data: object) -> datetime.datetime | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                start_time_type_0 = datetime.datetime.fromisoformat(data)
+
+                return start_time_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None, data)
+
+        start_time = _parse_start_time(d.pop("start_time"))
+
         objectives = []
         _objectives = d.pop("objectives")
         for objectives_item_data in _objectives:
@@ -144,9 +147,9 @@ class QuestProgressOut:
             thorny_id=thorny_id,
             quest_id=quest_id,
             accept_time=accept_time,
-            start_time=start_time,
             end_time=end_time,
             status=status,
+            start_time=start_time,
             objectives=objectives,
         )
 
