@@ -20,7 +20,7 @@ T = TypeVar("T", bound="ProjectOut")
 class ProjectOut:
     """
     Attributes:
-        project_id (str): The string ID of the project
+        project_id (int): The ID of the project
         name (str): The name of the project
         thread_id (int | None):
         coordinates (list[int]): The coordinates of the project
@@ -32,9 +32,11 @@ class ProjectOut:
         status (StatusEnum):
         status_since (datetime.datetime): When the status was last updated
         owner (UserOut):
+        wiki_slug (str): The slug of the project's wiki page
+        cover_image (None | str):
     """
 
-    project_id: str
+    project_id: int
     name: str
     thread_id: int | None
     coordinates: list[int]
@@ -46,6 +48,8 @@ class ProjectOut:
     status: StatusEnum
     status_since: datetime.datetime
     owner: UserOut
+    wiki_slug: str
+    cover_image: None | str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -83,6 +87,11 @@ class ProjectOut:
 
         owner = self.owner.to_dict()
 
+        wiki_slug = self.wiki_slug
+
+        cover_image: None | str
+        cover_image = self.cover_image
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -99,6 +108,8 @@ class ProjectOut:
                 "status": status,
                 "status_since": status_since,
                 "owner": owner,
+                "wiki_slug": wiki_slug,
+                "cover_image": cover_image,
             }
         )
 
@@ -169,6 +180,15 @@ class ProjectOut:
 
         owner = UserOut.from_dict(d.pop("owner"))
 
+        wiki_slug = d.pop("wiki_slug")
+
+        def _parse_cover_image(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        cover_image = _parse_cover_image(d.pop("cover_image"))
+
         project_out = cls(
             project_id=project_id,
             name=name,
@@ -182,6 +202,8 @@ class ProjectOut:
             status=status,
             status_since=status_since,
             owner=owner,
+            wiki_slug=wiki_slug,
+            cover_image=cover_image,
         )
 
         project_out.additional_properties = d
